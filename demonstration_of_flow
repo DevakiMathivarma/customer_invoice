@@ -1,0 +1,287 @@
+# Payment Flow Demonstration
+
+## Overview
+
+This project implements a complete Billing and Payment Management System with Customer, Invoice, Invoice Items, and Payment modules.
+
+The payment flow ensures:
+
+* Customer can pay only their own invoices
+* Invoice cannot be paid more than the invoice amount
+* Duplicate payments are prevented after full payment
+* Partial payments are supported
+* Invoice status updates automatically
+* Payment success email is triggered using Background Tasks
+
+---
+
+## Step 1: Admin Creates Invoice
+
+**Endpoint**
+
+```http
+POST /api/v1/invoices
+```
+
+**Authorization**
+
+Admin Token Required
+
+**Request Body**
+
+```json
+{
+  "customer_id": 1,
+  "tax": 100,
+  "discount": 50,
+  "due_date": "2026-07-01",
+  "items": [
+    {
+      "product_name": "Laptop",
+      "quantity": 1,
+      "price": 50000
+    },
+    {
+      "product_name": "Mouse",
+      "quantity": 2,
+      "price": 500
+    }
+  ]
+}
+```
+
+**Calculation**
+
+```text
+Laptop Total = 1 × 50000 = 50000
+Mouse Total  = 2 × 500 = 1000
+
+Amount = 51000
+Tax = 100
+Discount = 50
+
+Total Amount = 51050
+```
+
+**Invoice Status**
+
+```text
+PENDING
+```
+
+---
+
+## Step 2: Customer Views Invoice
+
+**Endpoint**
+
+```http
+GET /api/v1/invoices/1
+```
+
+**Authorization**
+
+Customer Token Required
+
+The system verifies:
+
+* Invoice exists
+* Customer owns the invoice
+* Customer is authorized to access the invoice
+
+---
+
+## Step 3: Customer Makes First Payment (Partial Payment)
+
+**Endpoint**
+
+```http
+POST /api/v1/payments/pay/1
+```
+
+**Authorization**
+
+Customer Token Required
+
+**Request Body**
+
+```json
+{
+  "amount": 25000,
+  "payment_method": "upi"
+}
+```
+
+**Result**
+
+```text
+Invoice Amount = 51050
+Paid Amount = 25000
+Remaining Amount = 26050
+Invoice Status = PENDING
+```
+
+Payment record is created successfully.
+
+---
+
+## Step 4: Customer Makes Second Payment
+
+**Endpoint**
+
+```http
+POST /api/v1/payments/pay/1
+```
+
+**Request Body**
+
+```json
+{
+  "amount": 26050,
+  "payment_method": "card"
+}
+```
+
+**Result**
+
+```text
+Total Paid = 51050
+Remaining Amount = 0
+Invoice Status = PAID
+```
+
+The invoice is now fully paid.
+
+---
+
+## Step 5: Duplicate Payment Prevention
+
+Customer attempts another payment.
+
+**Request**
+
+```json
+{
+  "amount": 100,
+  "payment_method": "upi"
+}
+```
+
+**Response**
+
+```json
+{
+  "detail": "Invoice already paid"
+}
+```
+
+The system blocks duplicate payments.
+
+---
+
+## Step 6: Overpayment Prevention
+
+Assume:
+
+```text
+Invoice Total = 51050
+Already Paid = 25000
+Remaining = 26050
+```
+
+Customer attempts:
+
+```json
+{
+  "amount": 30000,
+  "payment_method": "upi"
+}
+```
+
+**Response**
+
+```json
+{
+  "detail": "Payment exceeds invoice amount"
+}
+```
+
+The system prevents overpayment.
+
+---
+
+## Step 7: Payment Summary
+
+**Endpoint**
+
+```http
+GET /api/v1/payments/invoice/1/summary
+```
+
+**Response**
+
+```json
+{
+  "invoice_id": 1,
+  "invoice_total": 51050,
+  "paid_amount": 51050,
+  "remaining_amount": 0,
+  "status": "paid"
+}
+```
+
+---
+
+## Security Validations
+
+The system validates:
+
+* JWT Authentication
+* Admin and Customer Roles
+* Customer Ownership of Invoice
+* Customer Active Status
+* Invoice Existence
+* Positive Payment Amount
+* Duplicate Payment Prevention
+* Overpayment Prevention
+* Unauthorized Access Prevention
+
+---
+
+## Background Task
+
+After successful payment:
+
+```text
+Payment Success Email Sent
+```
+
+using FastAPI BackgroundTasks.
+
+---
+
+## Final Flow
+
+```text
+Admin Login
+      ↓
+Create Customer
+      ↓
+Create Invoice
+      ↓
+Customer Login
+      ↓
+View Invoice
+      ↓
+Make Payment
+      ↓
+Validate Amount
+      ↓
+Update Invoice Status
+      ↓
+Send Payment Success Email
+      ↓
+Generate Payment Summary
+```
+
+This demonstrates the complete payment lifecycle including invoice creation, partial payments, invoice settlement, security validations, status management, and background processing.

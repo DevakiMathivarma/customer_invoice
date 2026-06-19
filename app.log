@@ -1,0 +1,42 @@
+2026-06-19 15:27:59,529 - INFO - app.main - Application Started
+2026-06-19 15:28:00,085 - INFO - app.main - Default admin created successfully
+2026-06-19 15:30:42,687 - INFO - app.services.customer_service - Customer created successfully. Customer ID: 1
+2026-06-19 15:50:16,673 - INFO - app.services.customer_service - Customer list fetched. Page: 1, Limit: 10
+2026-06-19 16:07:42,569 - INFO - app.services.customer_service - Customer fetched successfully. Customer ID: 1
+2026-06-19 16:08:38,670 - INFO - app.main - Application Started
+2026-06-19 16:08:38,687 - INFO - app.main - Admin already exists
+2026-06-19 16:13:42,807 - INFO - app.main - Application Started
+2026-06-19 16:13:42,827 - INFO - app.main - Admin already exists
+2026-06-19 16:13:49,732 - INFO - app.main - Application Started
+2026-06-19 16:13:49,755 - INFO - app.main - Admin already exists
+2026-06-19 16:13:55,209 - INFO - app.services.customer_service - Customer fetched successfully. Customer ID: 1
+2026-06-19 16:29:54,990 - INFO - app.services.customer_service - Customer profile fetched. User ID: 2
+2026-06-19 16:30:46,341 - INFO - app.services.customer_service - Customer updated successfully. Customer ID: 1
+2026-06-19 16:32:18,754 - INFO - app.services.customer_service - Customer activated. Customer ID: 1
+2026-06-19 16:34:19,232 - INFO - app.services.invoice_service - Invoice created successfully. Invoice ID: 1
+2026-06-19 16:38:42,692 - INFO - app.main - Application Started
+2026-06-19 16:38:42,801 - INFO - app.main - Admin already exists
+2026-06-19 16:38:43,166 - INFO - app.services.invoice_service - Invoice fetched successfully. Invoice ID: 1
+2026-06-19 16:39:15,290 - INFO - app.services.invoice_service - Invoice list fetched. Page: 1, Limit: 10
+2026-06-19 16:40:35,192 - INFO - app.services.invoice_service - Customer invoices fetched. Customer ID: 1
+2026-06-19 16:42:02,608 - INFO - app.services.invoice_service - Invoice list fetched. Page: 1, Limit: 10
+2026-06-19 16:43:11,729 - INFO - app.services.invoice_service - Invoice list fetched. Page: 1, Limit: 10
+2026-06-19 16:44:11,538 - INFO - app.services.invoice_service - Invoice list fetched. Page: 1, Limit: 10
+2026-06-19 16:47:33,090 - INFO - app.main - Application Started
+2026-06-19 16:47:33,110 - INFO - app.main - Admin already exists
+2026-06-19 16:47:59,695 - INFO - app.main - Application Started
+2026-06-19 16:47:59,720 - INFO - app.main - Admin already exists
+2026-06-19 16:50:14,881 - INFO - app.main - Application Started
+2026-06-19 16:50:14,911 - INFO - app.main - Admin already exists
+2026-06-19 16:50:15,177 - INFO - app.services.payment_service - Payment successful. Payment ID: 1
+2026-06-19 16:50:15,180 - INFO - app.utils.email - Payment Success Email Sent To devaki@gmail.com For Invoice 1 Amount 25000.0
+2026-06-19 16:50:57,296 - INFO - app.services.payment_service - Payment successful. Payment ID: 2
+2026-06-19 16:50:57,298 - INFO - app.utils.email - Payment Success Email Sent To devaki@gmail.com For Invoice 1 Amount 26050.0
+2026-06-19 16:51:46,349 - WARNING - app.services.payment_service - Duplicate payment attempt. Invoice already paid: 1
+2026-06-19 16:53:56,219 - INFO - app.services.invoice_service - Invoice created successfully. Invoice ID: 2
+2026-06-19 16:55:29,439 - WARNING - app.services.payment_service - Overpayment attempt. Invoice: 2
+2026-06-19 16:55:59,169 - INFO - app.services.payment_service - Payment fetched. Payment ID: 1
+2026-06-19 16:56:52,654 - INFO - app.services.payment_service - Payment list fetched. Page: 1 Limit: 10
+2026-06-19 16:58:12,663 - INFO - app.services.payment_service - Payment list fetched. Page: 1 Limit: 10
+2026-06-19 16:58:52,984 - INFO - app.services.payment_service - Payment list fetched. Page: 1 Limit: 10
+2026-06-19 16:59:26,124 - INFO - app.services.payment_service - Invoice payment summary fetched. Invoice ID: 1
